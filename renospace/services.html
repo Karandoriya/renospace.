@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services | Luxury Interior Design — RenoSpace Dubai UAE</title>
+  <meta name="description" content="Explore RenoSpace's full range of luxury interior design services: villa interiors, apartment renovation, kitchen & bathroom design, office fit-out, restaurant interiors, and turnkey solutions across the UAE." />
+  <link rel="canonical" href="https://www.renospace.ae/services.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <style>
+    .page-hero { position:relative; height:55vh; min-height:420px; display:flex; align-items:flex-end; padding-bottom:var(--space-16); background:var(--navy); overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; }
+    .page-hero-bg img { width:100%; height:100%; object-fit:cover; opacity:0.35; }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(11,29,58,1) 0%, rgba(11,29,58,0.5) 100%); }
+    .page-hero-content { position:relative; z-index:2; width:100%; max-width:var(--max-width); margin-inline:auto; padding-inline:var(--container-pad); padding-top:var(--nav-height); }
+    .page-breadcrumb { display:flex; align-items:center; gap:var(--space-2); font-family:var(--font-button); font-size:var(--text-xs); font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:var(--space-4); }
+    .page-breadcrumb a { color:inherit; transition:color var(--duration-fast); }
+    .page-breadcrumb a:hover { color:var(--gold); }
+    .page-breadcrumb span { color:var(--gold); }
+    .page-hero-title { font-family:var(--font-heading); font-size:clamp(var(--text-4xl),6vw,var(--text-7xl)); font-weight:800; color:var(--white); line-height:1.05; }
+    .page-hero-title em { color:var(--gold); font-style:italic; }
+
+    /* Service Detail Block */
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+      padding-block: clamp(4rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--grey-border);
+    }
+    .service-block:last-child { border-bottom: none; }
+    .service-block--reverse .service-block-img { order: 2; }
+    .service-block--reverse .service-block-text { order: 1; }
+    .service-block-img {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow-xl);
+    }
+    .service-block-img img { width:100%; height:100%; object-fit:cover; transition: transform 0.8s var(--ease-out); }
+    .service-block:hover .service-block-img img { transform: scale(1.04); }
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin: var(--space-6) 0 var(--space-8);
+    }
+    .service-list-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-base);
+      color: var(--text-body);
+    }
+    .service-list-item::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .service-block { grid-template-columns: 1fr; }
+      .service-block--reverse .service-block-img,
+      .service-block--reverse .service-block-text { order: unset; }
+    }
+  </style>
+</head>
+<body>
+<div id="loading-screen">
+  <div class="loader-logo"><div class="loader-logo-mark">RS</div><div class="loader-logo-text">RenoSpace</div></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+<div id="scroll-progress"></div>
+
+<nav id="navbar" class="transparent" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">RS</div>
+      <div class="nav-logo-text"><span class="nav-logo-name">RenoSpace</span><span class="nav-logo-tagline">Interior &amp; Contracting</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="services.html" class="nav-link active">Services</a></li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="dark-toggle" class="dark-toggle" aria-label="Toggle dark mode"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <a href="contact.html#consultation" class="btn btn--primary" style="padding:0.7rem 1.5rem; font-size:0.75rem;">Free Consultation</a>
+      <button id="nav-hamburger" class="nav-hamburger" aria-label="Open menu"><span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span></button>
+    </div>
+  </div>
+</nav>
+<div id="nav-mobile-overlay" class="nav-mobile-overlay"></div>
+<nav id="nav-mobile" class="nav-mobile">
+  <ul class="nav-mobile-links">
+    <li><a href="index.html" class="nav-mobile-link">Home</a></li>
+    <li><a href="about.html" class="nav-mobile-link">About Us</a></li>
+    <li><a href="services.html" class="nav-mobile-link">Services</a></li>
+    <li><a href="portfolio.html" class="nav-mobile-link">Portfolio</a></li>
+    <li><a href="blog.html" class="nav-mobile-link">Blog</a></li>
+    <li><a href="contact.html" class="nav-mobile-link">Contact</a></li>
+  </ul>
+  <div class="nav-mobile-cta">
+    <a href="contact.html#consultation" class="btn btn--primary" style="width:100%; justify-content:center;">Book Free Consultation</a>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="assets/images/bathroom.jpg" alt="RenoSpace interior design services Dubai" loading="eager" /></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><span>Services</span></nav>
+    <h1 class="page-hero-title">Our <em>Services</em></h1>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section">
+  <div class="container">
+
+    <!-- Intro -->
+    <div class="section-header section-header--center fade-up" style="max-width:750px; margin-inline:auto; margin-bottom:0;">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Complete Luxury Interior Solutions <em>Across the UAE</em></h2>
+      <p class="section-subtitle" style="margin-inline:auto;">From first concept to final handover, we offer the full spectrum of luxury interior design and contracting services — tailored to your vision.</p>
+    </div>
+
+    <!-- Villa -->
+    <div class="service-block" id="villa">
+      <div class="service-block-img fade-left">
+        <img src="assets/images/villa.jpg" alt="Luxury villa interior design Dubai UAE — RenoSpace" loading="lazy" />
+      </div>
+      <div class="service-block-text fade-right">
+        <div class="tag" style="margin-bottom:var(--space-4);">01 — Villa Interiors</div>
+        <h2 class="section-title">Luxury Villa <em>Interior Design</em></h2>
+        <p style="color:var(--text-body); line-height:1.85; margin-bottom:var(--space-4);">Your villa is your kingdom. Our bespoke villa interior design service creates living spaces that are a true reflection of your lifestyle, taste, and personality — with impeccable quality throughout.</p>
+        <ul class="service-list">
+          <li class="service-list-item">Full villa interior design &amp; styling</li>
+          <li class="service-list-item">Bespoke furniture &amp; joinery</li>
+          <li class="service-list-item">Marble &amp; stone selection</li>
+          <li class="service-list-item">Lighting design</li>
+          <li class="service-list-item">Landscape &amp; outdoor living</li>
+        </ul>
+        <a href="contact.html#consultation" class="btn btn--primary">Get Free Quote</a>
+      </div>
+    </div>
+
+    <!-- Apartment -->
+    <div class="service-block service-block--reverse" id="apartment">
+      <div class="service-block-img fade-right">
+        <img src="assets/images/bedroom.jpg" alt="Luxury apartment interior design Dubai — bespoke bedroom" loading="lazy" />
+      </div>
+      <div class="service-block-text fade-left">
+        <div class="tag" style="margin-bottom:var(--space-4);">02 — Apartment Design</div>
+        <h2 class="section-title">Apartment <em>Interior Design</em></h2>
+        <p style="color:var(--text-body); line-height:1.85; margin-bottom:var(--space-4);">Whether a studio in JVC or a penthouse on Palm Jumeirah, we transform every apartment into a sophisticated sanctuary with smart spatial planning and premium materials.</p>
+        <ul class="service-list">
+          <li class="service-list-item">Space planning &amp; layout optimization</li>
+          <li class="service-list-item">Custom built-in cabinetry</li>
+          <li class="service-list-item">Premium flooring &amp; wall treatments</li>
+          <li class="service-list-item">Smart home integration</li>
+          <li class="service-list-item">Full furniture curation</li>
+        </ul>
+        <a href="contact.html#consultation" class="btn btn--primary">Get Free Quote</a>
+      </div>
+    </div>
+
+    <!-- Kitchen -->
+    <div class="service-block" id="kitchen">
+      <div class="service-block-img fade-left">
+        <img src="assets/images/kitchen.jpg" alt="Luxury kitchen design Dubai — marble countertops and gold fixtures" loading="lazy" />
+      </div>
+      <div class="service-block-text fade-right">
+        <div class="tag" style="margin-bottom:var(--space-4);">03 — Kitchen Design</div>
+        <h2 class="section-title">Luxury Kitchen <em>Renovation</em></h2>
+        <p style="color:var(--text-body); line-height:1.85; margin-bottom:var(--space-4);">The kitchen is the heart of the home. We design and build statement kitchens with handcrafted cabinetry, premium marble surfaces, and integrated high-end appliances.</p>
+        <ul class="service-list">
+          <li class="service-list-item">Bespoke German &amp; Italian kitchen systems</li>
+          <li class="service-list-item">Calacatta &amp; Statuario marble worktops</li>
+          <li class="service-list-item">Miele, Sub-Zero &amp; Wolf appliances</li>
+          <li class="service-list-item">Gold &amp; brushed brass fixtures</li>
+          <li class="service-list-item">Integrated lighting design</li>
+        </ul>
+        <a href="contact.html#consultation" class="btn btn--primary">Get Free Quote</a>
+      </div>
+    </div>
+
+    <!-- Bathroom -->
+    <div class="service-block service-block--reverse" id="bathroom">
+      <div class="service-block-img fade-right">
+        <img src="assets/images/bathroom.jpg" alt="Luxury bathroom design Dubai — freestanding marble bathtub and gold fixtures" loading="lazy" />
+      </div>
+      <div class="service-block-text fade-left">
+        <div class="tag" style="margin-bottom:var(--space-4);">04 — Bathroom Design</div>
+        <h2 class="section-title">Spa-Inspired <em>Bathroom Design</em></h2>
+        <p style="color:var(--text-body); line-height:1.85; margin-bottom:var(--space-4);">Transform your bathroom into a private spa retreat. We design luxury bathrooms with freestanding tubs, statement showers, bespoke vanities, and premium stone that elevate every morning ritual.</p>
+        <ul class="service-list">
+          <li class="service-list-item">Freestanding &amp; built-in bathtubs</li>
+          <li class="service-list-item">Floor-to-ceiling marble &amp; stone tiling</li>
+          <li class="service-list-item">Gessi, Grohe &amp; Hansgrohe fittings</li>
+          <li class="service-list-item">Bespoke floating vanities</li>
+          <li class="service-list-item">Heated floors &amp; towel rails</li>
+        </ul>
+        <a href="contact.html#consultation" class="btn btn--primary">Get Free Quote</a>
+      </div>
+    </div>
+
+    <!-- Office -->
+    <div class="service-block" id="office">
+      <div class="service-block-img fade-left">
+        <img src="assets/images/office.jpg" alt="Premium office fit-out Dubai — executive boardroom design by RenoSpace" loading="lazy" />
+      </div>
+      <div class="service-block-text fade-right">
+        <div class="tag" style="margin-bottom:var(--space-4);">05 — Office Fit-Out</div>
+        <h2 class="section-title">Premium Office <em>Fit-Out</em></h2>
+        <p style="color:var(--text-body); line-height:1.85; margin-bottom:var(--space-4);">Your workplace should inspire. We design high-performance, beautifully crafted office environments that reflect your brand's excellence and empower your team to do their best work.</p>
+        <ul class="service-list">
+          <li class="service-list-item">Executive offices &amp; boardrooms</li>
+          <li class="service-list-item">Open-plan &amp; collaborative workspaces</li>
+          <li class="service-list-item">Reception &amp; client-facing areas</li>
+          <li class="service-list-item">AV &amp; technology integration</li>
+          <li class="service-list-item">MEP &amp; acoustic design</li>
+        </ul>
+        <a href="contact.html#consultation" class="btn btn--primary">Get Free Quote</a>
+      </div>
+    </div>
+
+    <!-- Restaurant -->
+    <div class="service-block service-block--reverse" id="restaurant">
+      <div class="service-block-img fade-right">
+        <img src="assets/images/restaurant.jpg" alt="Luxury restaurant interior design Dubai — moody fine dining ambience" loading="lazy" />
+      </div>
+      <div class="service-block-text fade-left">
+        <div class="tag" style="margin-bottom:var(--space-4);">06 — Restaurant Interiors</div>
+        <h2 class="section-title">Restaurant &amp; <em>Hospitality Design</em></h2>
+        <p style="color:var(--text-body); line-height:1.85; margin-bottom:var(--space-4);">In hospitality, atmosphere is everything. We create immersive dining environments with theatrical lighting, bespoke furniture, and curated materials that make your restaurant unforgettable.</p>
+        <ul class="service-list">
+          <li class="service-list-item">Concept &amp; theme development</li>
+          <li class="service-list-item">Custom booth &amp; seating design</li>
+          <li class="service-list-item">Atmospheric lighting design</li>
+          <li class="service-list-item">Bar &amp; back-bar design</li>
+          <li class="service-list-item">Kitchen &amp; BOH planning</li>
+        </ul>
+        <a href="contact.html#consultation" class="btn btn--primary">Get Free Quote</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <h2 class="cta-banner-title">Don't See Your Project Type?</h2>
+    <p class="cta-banner-subtitle">We design every kind of luxury space. Let's discuss your unique project requirements in a free consultation.</p>
+    <div class="cta-banner-actions">
+      <a href="contact.html#consultation" class="btn btn--dark">Book Free Consultation</a>
+      <a href="tel:+971501234567" class="btn btn--outline-gold">Call +971 50 123 4567</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+      <p class="footer-copy">© 2025 RenoSpace Interior &amp; Contracting LLC. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="index.html" class="footer-bottom-link">Home</a>
+        <a href="portfolio.html" class="footer-bottom-link">Portfolio</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/971501234567" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RenoSpace">
+  <div class="whatsapp-pulse"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<button class="scroll-top" id="scroll-top" aria-label="Scroll to top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script src="js/main.js" defer></script>
+</body>
+</html>

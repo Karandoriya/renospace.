@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Luxury Interior Design Projects — RenoSpace Dubai UAE</title>
+  <meta name="description" content="Explore RenoSpace's portfolio of luxury interior design projects across Dubai and the UAE — villas, apartments, offices, kitchens, bathrooms, and restaurants." />
+  <link rel="canonical" href="https://www.renospace.ae/portfolio.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <style>
+    .page-hero { position:relative; height:55vh; min-height:420px; display:flex; align-items:flex-end; padding-bottom:var(--space-16); background:var(--navy); overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; }
+    .page-hero-bg img { width:100%; height:100%; object-fit:cover; opacity:0.35; }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(11,29,58,1) 0%, rgba(11,29,58,0.5) 100%); }
+    .page-hero-content { position:relative; z-index:2; width:100%; max-width:var(--max-width); margin-inline:auto; padding-inline:var(--container-pad); padding-top:var(--nav-height); }
+    .page-breadcrumb { display:flex; align-items:center; gap:var(--space-2); font-family:var(--font-button); font-size:var(--text-xs); font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:var(--space-4); }
+    .page-breadcrumb a { color:inherit; }
+    .page-breadcrumb span { color:var(--gold); }
+    .page-hero-title { font-family:var(--font-heading); font-size:clamp(var(--text-4xl),6vw,var(--text-7xl)); font-weight:800; color:var(--white); line-height:1.05; }
+    .page-hero-title em { color:var(--gold); font-style:italic; }
+
+    /* Portfolio masonry */
+    .portfolio-masonry {
+      columns: 3;
+      column-gap: var(--space-5);
+    }
+    .port-item {
+      break-inside: avoid;
+      margin-bottom: var(--space-5);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      display: block;
+      transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal);
+    }
+    .port-item:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-xl);
+      z-index: 2;
+    }
+    .port-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.7s var(--ease-out);
+    }
+    .port-item:hover img { transform: scale(1.05); }
+    .port-item-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: var(--space-5);
+      background: linear-gradient(to top, rgba(11,29,58,0.95) 0%, transparent 100%);
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+    .port-item:hover .port-item-info {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .port-item-cat {
+      font-family: var(--font-button);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-1);
+    }
+    .port-item-title {
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.93);
+      z-index: 9000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: all var(--duration-normal);
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox-img {
+      max-width: 90vw; max-height: 85vh;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 32px 100px rgba(0,0,0,0.5);
+      object-fit: contain;
+      transform: scale(0.95);
+      transition: transform var(--duration-slow) var(--ease-out);
+    }
+    .lightbox.open .lightbox-img { transform: scale(1); }
+    .lightbox-close {
+      position: fixed; top: 2rem; right: 2rem;
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-full);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 1.5rem;
+      cursor: pointer; z-index: 9001;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all var(--duration-fast);
+    }
+    .lightbox-close:hover { background: var(--gold); color: var(--navy); }
+
+    @media (max-width: 768px) { .portfolio-masonry { columns: 2; } }
+    @media (max-width: 480px) { .portfolio-masonry { columns: 1; } }
+  </style>
+</head>
+<body>
+<div id="loading-screen">
+  <div class="loader-logo"><div class="loader-logo-mark">RS</div><div class="loader-logo-text">RenoSpace</div></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+<div id="scroll-progress"></div>
+
+<nav id="navbar" class="transparent" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">RS</div>
+      <div class="nav-logo-text"><span class="nav-logo-name">RenoSpace</span><span class="nav-logo-tagline">Interior &amp; Contracting</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="dark-toggle" class="dark-toggle" aria-label="Toggle dark mode"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <a href="contact.html#consultation" class="btn btn--primary" style="padding:0.7rem 1.5rem; font-size:0.75rem;">Free Consultation</a>
+      <button id="nav-hamburger" class="nav-hamburger" aria-label="Open menu"><span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span></button>
+    </div>
+  </div>
+</nav>
+<div id="nav-mobile-overlay" class="nav-mobile-overlay"></div>
+<nav id="nav-mobile" class="nav-mobile">
+  <ul class="nav-mobile-links">
+    <li><a href="index.html" class="nav-mobile-link">Home</a></li>
+    <li><a href="about.html" class="nav-mobile-link">About Us</a></li>
+    <li><a href="services.html" class="nav-mobile-link">Services</a></li>
+    <li><a href="portfolio.html" class="nav-mobile-link">Portfolio</a></li>
+    <li><a href="blog.html" class="nav-mobile-link">Blog</a></li>
+    <li><a href="contact.html" class="nav-mobile-link">Contact</a></li>
+  </ul>
+  <div class="nav-mobile-cta">
+    <a href="contact.html#consultation" class="btn btn--primary" style="width:100%; justify-content:center;">Book Free Consultation</a>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="assets/images/hero.jpg" alt="RenoSpace luxury interior design portfolio" loading="eager" /></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><span>Portfolio</span></nav>
+    <h1 class="page-hero-title">Our <em>Portfolio</em></h1>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section class="section">
+  <div class="container">
+    <div class="section-header section-header--center fade-up">
+      <span class="section-label">Our Work</span>
+      <h2 class="section-title">500+ Luxury Projects <em>Delivered</em></h2>
+      <p class="section-subtitle" style="margin-inline:auto;">Every project tells a unique story of transformation. Browse our curated selection of luxury interiors across Dubai and the UAE.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="portfolio-filters fade-up" style="justify-content:center; margin-bottom:3rem;">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="villa">Villa</button>
+      <button class="filter-btn" data-filter="apartment">Apartment</button>
+      <button class="filter-btn" data-filter="kitchen">Kitchen</button>
+      <button class="filter-btn" data-filter="bathroom">Bathroom</button>
+      <button class="filter-btn" data-filter="office">Office</button>
+      <button class="filter-btn" data-filter="restaurant">Restaurant</button>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="portfolio-masonry fade-in">
+      <a class="port-item" data-cat="villa" onclick="openLightbox('assets/images/villa.jpg', 'Al Barari Villa — Villa Interior'); return false;">
+        <img src="assets/images/villa.jpg" alt="Al Barari Villa interior — luxury living room by RenoSpace Dubai" loading="lazy" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Villa Interior</div>
+          <div class="port-item-title">Al Barari Villa, Dubai</div>
+        </div>
+      </a>
+
+      <a class="port-item" data-cat="kitchen" onclick="openLightbox('assets/images/kitchen.jpg', 'Downtown Penthouse Kitchen'); return false;">
+        <img src="assets/images/kitchen.jpg" alt="Downtown Dubai penthouse kitchen — Calacatta marble and gold fixtures" loading="lazy" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Kitchen Design</div>
+          <div class="port-item-title">Downtown Penthouse, Dubai</div>
+        </div>
+      </a>
+
+      <a class="port-item" data-cat="bathroom" onclick="openLightbox('assets/images/bathroom.jpg', 'Palm Jumeirah Master Bathroom'); return false;">
+        <img src="assets/images/bathroom.jpg" alt="Palm Jumeirah luxury master bathroom — marble and gold by RenoSpace" loading="lazy" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Bathroom Design</div>
+          <div class="port-item-title">Palm Jumeirah Residence</div>
+        </div>
+      </a>
+
+      <a class="port-item" data-cat="apartment" onclick="openLightbox('assets/images/bedroom.jpg', 'Marina Heights Bedroom'); return false;">
+        <img src="assets/images/bedroom.jpg" alt="Dubai Marina luxury bedroom — bespoke headboard and ambient lighting" loading="lazy" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Apartment Interior</div>
+          <div class="port-item-title">Marina Heights Residence</div>
+        </div>
+      </a>
+
+      <a class="port-item" data-cat="office" onclick="openLightbox('assets/images/office.jpg', 'Business Bay Corporate HQ'); return false;">
+        <img src="assets/images/office.jpg" alt="Business Bay office fit-out — premium boardroom by RenoSpace Dubai" loading="lazy" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Office Fit-Out</div>
+          <div class="port-item-title">Corporate HQ — Business Bay</div>
+        </div>
+      </a>
+
+      <a class="port-item" data-cat="restaurant" onclick="openLightbox('assets/images/restaurant.jpg', 'JBR Fine Dining Restaurant'); return false;">
+        <img src="assets/images/restaurant.jpg" alt="JBR luxury restaurant interior — moody fine dining ambience" loading="lazy" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Restaurant Interior</div>
+          <div class="port-item-title">Fine Dining — JBR Dubai</div>
+        </div>
+      </a>
+
+      <a class="port-item" data-cat="villa" onclick="openLightbox('assets/images/hero.jpg', 'Emirates Hills Grand Villa'); return false;">
+        <img src="assets/images/hero.jpg" alt="Emirates Hills grand villa living room — luxury design by RenoSpace" loading="lazy" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Villa Interior</div>
+          <div class="port-item-title">Grand Villa — Emirates Hills</div>
+        </div>
+      </a>
+
+      <a class="port-item" data-cat="kitchen" onclick="openLightbox('assets/images/kitchen.jpg', 'Jumeirah Golf Estates Kitchen'); return false;">
+        <img src="assets/images/kitchen.jpg" alt="Jumeirah Golf Estates villa kitchen — luxury design" loading="lazy" style="filter:brightness(0.9) hue-rotate(5deg);" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Kitchen Design</div>
+          <div class="port-item-title">Golf Estates Villa Kitchen</div>
+        </div>
+      </a>
+
+      <a class="port-item" data-cat="bathroom" onclick="openLightbox('assets/images/bathroom.jpg', 'Saadiyat Island Bathroom'); return false;">
+        <img src="assets/images/bathroom.jpg" alt="Saadiyat Island luxury bathroom renovation by RenoSpace" loading="lazy" style="filter:brightness(1.1);" />
+        <div class="port-item-info">
+          <div class="port-item-cat">Bathroom Design</div>
+          <div class="port-item-title">Saadiyat Island Residence</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project image lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">✕</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+</div>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <h2 class="cta-banner-title">Let's Create Your Project</h2>
+    <p class="cta-banner-subtitle">Ready to join our portfolio of extraordinary UAE interiors? Book your free consultation today.</p>
+    <div class="cta-banner-actions">
+      <a href="contact.html#consultation" class="btn btn--dark">Book Free Consultation</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+      <p class="footer-copy">© 2025 RenoSpace Interior &amp; Contracting LLC. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="index.html" class="footer-bottom-link">Home</a>
+        <a href="services.html" class="footer-bottom-link">Services</a>
+        <a href="contact.html" class="footer-bottom-link">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/971501234567" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RenoSpace">
+  <div class="whatsapp-pulse"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<button class="scroll-top" id="scroll-top" aria-label="Scroll to top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="js/main.js" defer></script>
+<script>
+  // Lightbox
+  function openLightbox(src, title) {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-img');
+    img.src = src;
+    img.alt = title;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  document.getElementById('lightbox-close')?.addEventListener('click', () => {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  });
+  document.getElementById('lightbox')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {
+      e.currentTarget.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Portfolio filter (masonry version)
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.port-item').forEach(item => {
+        const show = filter === 'all' || item.dataset.cat === filter;
+        item.style.opacity = show ? '1' : '0';
+        item.style.pointerEvents = show ? 'auto' : 'none';
+        item.style.transform = show ? 'scale(1)' : 'scale(0.9)';
+        item.style.transition = 'all 0.35s ease';
+      });
+    });
+  });
+</script>
+</body>
+</html>
